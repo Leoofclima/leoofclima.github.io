@@ -59,22 +59,8 @@ a{color:inherit;text-decoration:none}
 .btn.sec{border:1px solid var(--line);color:var(--ink);background:rgba(12,12,34,.5)}
 .btn.sec:hover{background:rgba(30,26,70,.6)}
 
-.bn{position:relative;width:min(100%,520px);aspect-ratio:1;justify-self:center}
-.bn>*{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%}
-.bn .brilho{width:100%;height:100%;background:radial-gradient(circle,rgba(139,92,246,.42) 0%,rgba(79,124,255,.16) 36%,transparent 66%);filter:blur(10px);animation:pulsa 6s ease-in-out infinite}
-@keyframes pulsa{50%{scale:1.08;opacity:.75}}
-.bn .disco,.bn .frente .disco{width:118%;height:118%;
-  background:conic-gradient(from 0deg,#fff 0deg,#c9a8ff 6deg,#3a2499 20deg,#140e4a 34deg,#8b5cf6 48deg,#f3d8ff 56deg,#6d48e6 66deg,#1c135c 84deg,#4f7cff 100deg,#eadcff 110deg,#7c4dff 122deg,#160f50 140deg,#9f7aff 160deg,#fff 172deg,#5b3bd6 186deg,#1a1262 206deg,#6b8cff 226deg,#efe4ff 236deg,#7c4dff 250deg,#150e4c 272deg,#b794ff 292deg,#fff 302deg,#5a3ad4 318deg,#1e1566 336deg,#fff 360deg);
-  -webkit-mask:radial-gradient(circle,transparent 33%,#000 36%,#000 50%,transparent 64%);mask:radial-gradient(circle,transparent 21.5%,#000 23.5%,rgba(0,0,0,.75) 38%,transparent 58%);
-  transform:scaleY(.17) rotate(0deg);animation:gira 5s linear infinite;filter:blur(.7px) saturate(1.3);opacity:.97}
-@keyframes gira{to{transform:scaleY(.17) rotate(360deg)}}
-.bn .anel{width:39%;height:39%;box-shadow:0 0 0 2px rgba(250,230,255,.95),0 0 22px 6px rgba(183,148,255,.85),0 0 70px 18px rgba(139,92,246,.45),inset 0 0 26px 6px rgba(183,148,255,.55)}
-.bn .anel2{width:58%;height:58%;background:conic-gradient(from 0deg,#fff,#b794ff 10%,#3b2ca8 26%,#1a1262 40%,#6b46e8 52%,#e4d4ff 62%,#7c4dff 72%,#22186b 86%,#fff);
-  -webkit-mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);filter:blur(2px);opacity:1;animation:gira2 9s linear infinite}
-@keyframes gira2{to{rotate:360deg}}
-.bn .buraco{width:37%;height:37%;background:radial-gradient(circle,#000 62%,#05040B 100%);box-shadow:0 0 30px 12px #000}
-.bn .frente{width:100%;height:100%;border-radius:0;clip-path:inset(50% 0 0 0)}
-.bn .frente .disco{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%}
+.bn{position:relative;width:min(100%,500px);aspect-ratio:1;justify-self:center}
+.bn canvas{position:absolute;inset:-14%;width:128%;height:128%;display:block}
 @media(max-width:520px){.on .txt{display:none}.on{padding:8px}}
 @media(max-width:820px){
   .hero{grid-template-columns:1fr}
@@ -132,13 +118,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
         <a class="btn sec" href="/coletas-porto/">Abrir Coletas</a>
       </div>
     </div>
-    <div class="bn" aria-hidden="true">
-      <div class="brilho"></div>
-      <div class="disco"></div>
-      <div class="anel2"></div>
-      <div class="anel"></div>
-      <div class="buraco"></div>
-      <div class="frente"><div class="disco"></div></div>
+    <div class="bn" aria-hidden="true"><canvas id="bncv"></canvas></div>
     </div>
   </header>
 
@@ -218,6 +198,76 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   monta();desenha(0);
   addEventListener('resize',()=>{monta();if(calma)desenha(0);});
   document.addEventListener('visibilitychange',()=>{if(calma)return;if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(desenha);});
+})();
+</script>
+
+<script>
+// Buraco negro em canvas: disco de partículas inclinado, anel de luz curvado pela gravidade,
+// e dois pequenos planetas em órbita. Desenho original.
+(()=>{
+  const cv=document.getElementById('bncv');if(!cv)return;const g=cv.getContext('2d');
+  const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let S,dpr,R,P=[],vis=true,raf,t0=performance.now();
+  const TILT=-0.32, K=0.24; // inclinação na tela e achatamento do disco (vista quase de lado)
+  const cor=t=>t<.12?[255,244,255]:t<.32?[214,190,255]:t<.6?[150,105,250]:[92,128,255];
+  function monta(){
+    dpr=Math.min(devicePixelRatio||1,2);S=cv.clientWidth;cv.width=S*dpr;cv.height=S*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    R=S*0.095;P=[];const rin=R*1.4,rout=R*3.9,n=Math.round(S*4);
+    for(let i=0;i<n;i++){const u=Math.pow(Math.random(),1.7),r=rin+(rout-rin)*u;
+      P.push({r,a:Math.random()*6.283,w:0.9*Math.pow(rin/r,1.5),s:(1-u)*1.1+.6,c:cor(u),al:((1-u)*.32+.08)*(.5+Math.random()*.5),L:.25+Math.random()*.35});}
+  }
+  function pDisco(p){return[p.r*Math.cos(p.a),p.r*Math.sin(p.a)*K];}
+  function risco(x1,y1,x2,y2,c,al,w){g.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${al})`;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
+  function planeta(t,orb,per,fase,raio,c1,c2,anel){
+    const a=fase+t/per*6.283,x=orb*Math.cos(a),y=orb*Math.sin(a)*0.34;return{x,y,frente:Math.sin(a)>0,desenha(){
+      if(anel){g.save();g.translate(x,y);g.rotate(.5);g.strokeStyle='rgba(205,190,255,.55)';g.lineWidth=1.2;g.beginPath();g.ellipse(0,0,raio*2.1,raio*.55,0,Math.PI,2*Math.PI);g.stroke();g.restore();}
+      const gr=g.createRadialGradient(x-raio*.4,y-raio*.4,raio*.1,x,y,raio);gr.addColorStop(0,c1);gr.addColorStop(1,c2);
+      g.fillStyle=gr;g.beginPath();g.arc(x,y,raio,0,6.283);g.fill();
+      g.fillStyle='rgba(5,4,11,.45)';g.beginPath();g.arc(x+raio*.35,y+raio*.35,raio*.95,0,6.283);g.fill();
+      if(anel){g.save();g.translate(x,y);g.rotate(.5);g.strokeStyle='rgba(225,212,255,.75)';g.lineWidth=1.2;g.beginPath();g.ellipse(0,0,raio*2.1,raio*.55,0,0,Math.PI);g.stroke();g.restore();}
+    }};
+  }
+  function quadro(agora){
+    const t=(agora-t0)/1000,dt=calma?0:1;
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,S,S);g.save();g.translate(S/2,S/2);
+    // brilho de fundo
+    let gl=g.createRadialGradient(0,0,R,0,0,S*.5);gl.addColorStop(0,'rgba(139,92,246,.38)');gl.addColorStop(.35,'rgba(79,124,255,.12)');gl.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gl;g.fillRect(-S/2,-S/2,S,S);
+    g.rotate(TILT);
+    // órbitas tracejadas
+    g.setLineDash([2,7]);g.lineWidth=1;g.strokeStyle='rgba(183,148,255,.22)';
+    for(const o of [S*.43,S*.33]){g.beginPath();g.ellipse(0,0,o,o*.34,0,0,6.283);g.stroke();}
+    g.setLineDash([]);
+    const pl=[planeta(t,S*.43,48,1.2,S*.028,'#9fb6ff','#2b3a8f',true),planeta(t,S*.33,30,4.1,S*.016,'#f0c9ff','#6b2fa8',false)];
+    for(const q of pl)if(!q.frente)q.desenha();
+    g.globalCompositeOperation='lighter';g.lineCap='round';
+    for(const p of P)p.a+=p.w*0.016*dt;
+    const corpo=(meia)=>{g.save();g.scale(1,K);const rg=g.createRadialGradient(0,0,R*1.35,0,0,R*4);rg.addColorStop(0,'rgba(255,236,255,.45)');rg.addColorStop(.18,'rgba(183,148,255,.3)');rg.addColorStop(.5,'rgba(110,80,230,.16)');rg.addColorStop(1,'rgba(60,80,220,0)');
+      g.fillStyle=rg;g.beginPath();if(meia<0){g.rect(-R*4,-R*4,R*8,R*4);}else{g.rect(-R*4,0,R*8,R*4);}g.clip();g.beginPath();g.arc(0,0,R*4,0,6.283);g.moveTo(R*1.3,0);g.arc(0,0,R*1.3,0,6.283);g.fill('evenodd');g.restore();};
+    corpo(-1);
+    // metade de trás do disco
+    for(const p of P){if(Math.sin(p.a)>=0)continue;const d=1+.55*Math.cos(p.a+1.6),[x,y]=pDisco(p),b={r:p.r,a:p.a-p.L};const[x0,y0]=pDisco(b);risco(x0,y0,x,y,p.c,p.al*.75*d,p.s);}
+    g.globalCompositeOperation='source-over';
+    // sombra e horizonte
+    let sh=g.createRadialGradient(0,0,R*.9,0,0,R*1.6);sh.addColorStop(0,'rgba(0,0,0,1)');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.beginPath();g.arc(0,0,R*1.6,0,6.283);g.fill();
+    g.fillStyle='#000';g.beginPath();g.arc(0,0,R,0,6.283);g.fill();
+    g.globalCompositeOperation='lighter';
+    // anel de luz curvado (a parte de trás do disco vista por cima e por baixo do buraco)
+    for(let i=0;i<P.length;i+=2){const p=P[i],rl=R*1.1+(p.r-R*1.4)*0.13;if(p.r>R*2.8)continue;const d=1+.6*Math.cos(p.a+1.6);
+      g.strokeStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.al*.45*d})`;g.lineWidth=p.s*.8;g.beginPath();g.arc(0,0,rl,p.a-p.L*1.4,p.a);g.stroke();}
+    g.strokeStyle='rgba(250,236,255,.9)';g.lineWidth=1.3;g.beginPath();g.arc(0,0,R*1.04,0,6.283);g.stroke();
+    // metade da frente do disco
+    corpo(1);
+    for(const p of P){if(Math.sin(p.a)<0)continue;const d=1+.55*Math.cos(p.a+1.6),[x,y]=pDisco(p),b={r:p.r,a:p.a-p.L};const[x0,y0]=pDisco(b);risco(x0,y0,x,y,p.c,p.al*d,p.s);}
+    g.globalCompositeOperation='source-over';
+    for(const q of pl)if(q.frente)q.desenha();
+    g.restore();
+    if(!calma&&vis)raf=requestAnimationFrame(quadro);
+  }
+  monta();quadro(performance.now());
+  addEventListener('resize',()=>{monta();if(calma)quadro(performance.now());});
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(vis&&!calma)raf=requestAnimationFrame(quadro);}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{vis=!document.hidden;cancelAnimationFrame(raf);if(vis&&!calma)raf=requestAnimationFrame(quadro);});
 })();
 </script>
 </body>
