@@ -4,90 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Lima — Sistemas</title>
-<meta name="description" content="Sistemas de Leonardo Lima: Coletas no porto, Sentinela do Porto e AP5 Suprimentos.">
-<meta name="theme-color" content="#0B3B20">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B20'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ELL%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Sistemas de Leonardo Lima para operações portuárias: Coletas no porto, Sentinela do Porto e AP5 Suprimentos.">
+<meta name="theme-color" content="#05040B">
+<meta property="og:title" content="Leonardo Lima — Sistemas">
+<meta property="og:description" content="Sistemas para operações portuárias em São Luís.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='.42' stop-color='%23000'/%3E%3Cstop offset='.5' stop-color='%23f3d8ff'/%3E%3Cstop offset='.62' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2305040B'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305040B'/%3E%3Ccircle cx='32' cy='32' r='24' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* Hub pessoal: mesma família visual do app de coletas — verde-escuro, verde #01700A, âmbar só na ação */
-:root{color-scheme:light dark;--bg:light-dark(#F4F7F4,#0a120d);--card:light-dark(#fff,#121d16);--ink:light-dark(#0B3B20,#e4efe7);--mut:light-dark(#5A6B60,#9db1a4);--line:light-dark(#DFE8E1,#24372b);--g:light-dark(#01700A,#4cc35a);--gl:light-dark(#E3F1E4,#163a20);--cta:#D97706}
+/* Hub pessoal — tema "espaço profundo": preto, azul-marinho e violeta; um buraco negro como marca */
+:root{
+  --void:#05040B; --navy:#0A1033; --ink:#ECEAFF; --mut:#A3A1C9; --dim:#6E6C96;
+  --vio:#8B5CF6; --vio2:#B794FF; --blu:#4F7CFF; --line:rgba(160,140,255,.16);
+  --card:rgba(14,14,38,.62);
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.02;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--void);overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:
+    radial-gradient(60vw 50vw at 85% 8%, rgba(139,92,246,.20), transparent 60%),
+    radial-gradient(55vw 45vw at 5% 40%, rgba(46,64,170,.22), transparent 65%),
+    radial-gradient(70vw 50vw at 60% 110%, rgba(88,40,160,.18), transparent 60%),
+    linear-gradient(180deg, var(--void) 0%, #070719 45%, var(--navy) 100%);}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--vio2);outline-offset:4px;border-radius:12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+#ceu{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
 
-.top{background:#0B3B20;color:#fff;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
-.top .in{max-width:1080px;margin:0 auto;padding:clamp(36px,7vw,72px) max(5vw,20px) clamp(84px,12vw,120px);position:relative;z-index:1}
-.av{width:64px;height:64px;border-radius:20px;background:#01700A;display:grid;place-items:center;font:700 26px "Barlow Condensed",sans-serif;margin-bottom:20px;border:2px solid rgba(255,255,255,.18)}
-.top h1{font-size:clamp(44px,9vw,76px);font-weight:700}
-.top p{margin:12px 0 0;max-width:34em;color:#C3DACB;font-size:clamp(16px,2.2vw,19px)}
-.top svg{position:absolute;right:-40px;bottom:-10px;width:min(560px,80vw);height:auto;opacity:.95;pointer-events:none}
-@media(max-width:640px){.top svg{opacity:.35}}
+/* Barra superior */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600}
+.marca i{width:34px;height:34px;border-radius:50%;display:block;flex:none;
+  background:radial-gradient(circle,#000 40%,#f3d8ff 47%,var(--vio) 58%,rgba(79,124,255,.4) 72%,transparent 74%);
+  box-shadow:0 0 18px rgba(139,92,246,.55)}
+.marca span{font-family:"Space Grotesk",sans-serif;font-size:17px}
+.on{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(10,10,30,.5)}
+.on b{width:7px;height:7px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:pulso 2.4s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
 
-main{max-width:1080px;margin:-56px auto 0;padding:0 max(5vw,20px) 64px;position:relative;z-index:2}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.card{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;text-decoration:none;box-shadow:0 1px 2px rgb(11 59 32/.08),0 12px 32px rgb(11 59 32/.08);transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgb(11 59 32/.1),0 18px 40px rgb(11 59 32/.14)}
-.ic{width:52px;height:52px;border-radius:16px;background:var(--gl);color:var(--g);display:grid;place-items:center}
-.card h2{font-size:30px;font-weight:700}
+/* Hero com buraco negro */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:clamp(24px,6vw,72px) 0 clamp(40px,7vw,88px)}
+.kick{color:var(--vio2);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--vio2))}
+.hero h1{font-size:clamp(46px,8vw,92px);line-height:.95;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#fff 0%,var(--vio2) 45%,var(--blu) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(16px,2vw,19px);max-width:31em;margin:22px 0 0}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:linear-gradient(100deg,var(--vio),var(--blu));color:#fff;box-shadow:0 10px 30px -8px rgba(139,92,246,.7)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(139,92,246,.85)}
+.btn.sec{border:1px solid var(--line);color:var(--ink);background:rgba(12,12,34,.5)}
+.btn.sec:hover{background:rgba(30,26,70,.6)}
+
+.bn{position:relative;width:min(100%,520px);aspect-ratio:1;justify-self:center}
+.bn>*{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%}
+.bn .brilho{width:100%;height:100%;background:radial-gradient(circle,rgba(139,92,246,.42) 0%,rgba(79,124,255,.16) 36%,transparent 66%);filter:blur(10px)}
+.bn .disco,.bn .frente .disco{width:118%;height:118%;
+  background:conic-gradient(from 0deg,#f6e2ff,#b794ff 8%,#5b3bd6 18%,#2a1d80 26%,#7c4dff 36%,#f3d8ff 44%,#9f7aff 52%,#3b2ca8 62%,#4f7cff 72%,#c7a8ff 82%,#6b46e8 90%,#f6e2ff);
+  -webkit-mask:radial-gradient(circle,transparent 33%,#000 36%,#000 50%,transparent 64%);mask:radial-gradient(circle,transparent 21.5%,#000 23.5%,rgba(0,0,0,.75) 38%,transparent 58%);
+  transform:scaleY(.17) rotate(0deg);animation:gira 26s linear infinite;filter:blur(1.4px) saturate(1.25);opacity:.95}
+@keyframes gira{to{transform:scaleY(.17) rotate(360deg)}}
+.bn .anel{width:39%;height:39%;box-shadow:0 0 0 2px rgba(250,230,255,.95),0 0 22px 6px rgba(183,148,255,.85),0 0 70px 18px rgba(139,92,246,.45),inset 0 0 26px 6px rgba(183,148,255,.55)}
+.bn .anel2{width:58%;height:58%;background:conic-gradient(from 200deg,#f6e2ff,#9f7aff 20%,#3b2ca8 45%,#6b46e8 60%,#c7a8ff 80%,#f6e2ff);
+  -webkit-mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);filter:blur(2px);opacity:1;animation:gira2 40s linear infinite reverse}
+@keyframes gira2{to{rotate:360deg}}
+.bn .buraco{width:37%;height:37%;background:radial-gradient(circle,#000 62%,#05040B 100%);box-shadow:0 0 30px 12px #000}
+.bn .frente{width:100%;height:100%;border-radius:0;clip-path:inset(50% 0 0 0)}
+.bn .frente .disco{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%}
+@media(max-width:520px){.on .txt{display:none}.on{padding:8px}}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .bn{order:-1;width:min(78vw,360px);margin-bottom:-12px}
+}
+
+/* Sistemas */
+.cab{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.cab h2{font-size:clamp(28px,4vw,40px);font-weight:600}
+.cab p{color:var(--dim);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;padding-bottom:72px}
+.card{position:relative;display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(183,148,255,.7),transparent 35%,transparent 65%,rgba(79,124,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;pointer-events:none}
+.card::after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 70%);pointer-events:none;transition:transform .4s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 60px -24px rgba(139,92,246,.6)}
+.card:hover::before{opacity:1}.card:hover::after{transform:scale(1.25)}
+.topo{display:flex;align-items:center;justify-content:space-between}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,rgba(139,92,246,.35),rgba(79,124,255,.18));border:1px solid rgba(183,148,255,.35);box-shadow:inset 0 0 18px rgba(139,92,246,.25)}
+.num{color:var(--dim)}
+.card h3{font-size:26px;font-weight:600}
 .card p{margin:0;color:var(--mut);flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:13px;font-weight:600;background:var(--bg);border-radius:8px;padding:4px 10px}
-.abrir{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;border-radius:14px;background:var(--cta);color:#fff;font-weight:700}
-.abrir svg{transition:transform .15s}.card:hover .abrir svg{transform:translateX(3px)}
-footer{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px) 40px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;font-weight:500;color:#cfc6ff;border:1px solid var(--line);background:rgba(139,92,246,.08);border-radius:999px;padding:4px 11px}
+.ir{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 18px;border-radius:14px;font-weight:600;
+  background:rgba(139,92,246,.12);border:1px solid rgba(183,148,255,.28);transition:background .25s}
+.card:hover .ir{background:linear-gradient(100deg,var(--vio),var(--blu));border-color:transparent}
+.ir svg{transition:transform .25s}.card:hover .ir svg{transform:translateX(4px)}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:22px;padding-bottom:30px;color:var(--dim);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="ceu" aria-hidden="true"></canvas>
 
-<header class="top">
-  <div class="in">
-    <div class="av" aria-hidden="true">LL</div>
-    <h1>Leonardo Lima</h1>
-    <p>Sistemas que desenvolvi para o dia a dia no porto. Escolha abaixo o que você quer abrir.</p>
-  </div>
-  <svg viewBox="0 0 560 260" aria-hidden="true">
-    <circle cx="440" cy="128" r="124" fill="#124A2A"/>
-    <g transform="translate(150 96)">
-      <rect x="196" y="0" width="58" height="44" rx="5" fill="#fff"/>
-      <rect x="206" y="11" width="11" height="10" fill="#0B3B20"/><rect x="226" y="11" width="11" height="10" fill="#0B3B20"/>
-      <rect x="219" y="-26" width="14" height="26" fill="#D97706"/>
-      <rect x="40" y="22" width="44" height="24" fill="#D97706"/><rect x="88" y="22" width="44" height="24" fill="#fff" opacity=".85"/><rect x="136" y="22" width="44" height="24" fill="#4FA35A"/>
-      <path d="M0 48h320l-34 44H34z" fill="#fff"/><path d="M18 70h284l-6 8H24z" fill="#E63946"/>
-    </g>
-    <path d="M0 214q35-16 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0v60H0z" fill="#124A2A"/>
-  </svg>
-</header>
+<div class="wrap">
+  <nav class="nav" aria-label="Topo">
+    <a class="marca" href="/"><i aria-hidden="true"></i><span>leolima.dev.br</span></a>
+    <span class="on mono"><b aria-hidden="true"></b><span class="txt">3 sistemas no ar</span></span>
+  </nav>
 
-<main>
-  <div class="grid">
-    <a class="card" href="/coletas-porto/">
-      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3.3 4 6 7.2 6 10.8a6 6 0 0 1-12 0c0-3.6 2.7-6.8 6-10.8z"/></svg></span>
-      <h2>Coletas no porto</h2>
-      <p>Registro das coletas de resíduos dos navios, do início no cais até o faturamento e o pagamento.</p>
-      <div class="tags"><span>Sludge</span><span>Garbage</span><span>Slop</span></div>
-      <span class="abrir">Abrir<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-    <a class="card" href="/Monitor-Apem/">
-      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
-      <h2>Sentinela do Porto</h2>
-      <p>Acompanha a rota de fundeio e avisa quais navios estão para atracar.</p>
-      <div class="tags"><span>Navios</span><span>Atracações</span><span>Avisos</span></div>
-      <span class="abrir">Abrir<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-    <a class="card" href="/Ap5suprimentos/">
-      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-      <h2>AP5 Suprimentos</h2>
-      <p>Pedidos de suprimentos: solicitação, entrega e comprovantes num só lugar.</p>
-      <div class="tags"><span>Pedidos</span><span>Entregas</span><span>Comprovantes</span></div>
-      <span class="abrir">Abrir<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-  </div>
-</main>
+  <header class="hero">
+    <div>
+      <div class="kick mono">Operações portuárias · São Luís</div>
+      <h1>Leonardo<br><em>Lima</em></h1>
+      <p>Sistemas que desenvolvi para simplificar o dia a dia no porto: coletas de resíduos, acompanhamento de navios e suprimentos de bordo, tudo em um só lugar.</p>
+      <div class="acoes">
+        <a class="btn pri" href="#sistemas">Ver sistemas
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn sec" href="/coletas-porto/">Abrir Coletas</a>
+      </div>
+    </div>
+    <div class="bn" aria-hidden="true">
+      <div class="brilho"></div>
+      <div class="disco"></div>
+      <div class="anel2"></div>
+      <div class="anel"></div>
+      <div class="buraco"></div>
+      <div class="frente"><div class="disco"></div></div>
+    </div>
+  </header>
 
-<footer><span>© 2026 Leonardo Lima</span><span>leolima.dev.br</span></footer>
+  <section id="sistemas" aria-labelledby="t-sis">
+    <div class="cab">
+      <div>
+        <h2 id="t-sis">Sistemas</h2>
+        <p>Escolha o que você quer abrir.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <a class="card" href="/coletas-porto/">
+        <div class="topo">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3.3 4 6 7.2 6 10.8a6 6 0 0 1-12 0c0-3.6 2.7-6.8 6-10.8z"/></svg></span>
+          <span class="num mono">01</span>
+        </div>
+        <h3>Coletas no porto</h3>
+        <p>Registro das coletas de resíduos dos navios, do início no cais até o faturamento e o pagamento.</p>
+        <div class="tags"><span>Sludge</span><span>Garbage</span><span>Slop</span></div>
+        <span class="ir">Abrir sistema<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card" href="/Monitor-Apem/">
+        <div class="topo">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
+          <span class="num mono">02</span>
+        </div>
+        <h3>Sentinela do Porto</h3>
+        <p>Acompanha a rota de fundeio e mostra quais navios estão para atracar.</p>
+        <div class="tags"><span>Navios</span><span>Atracações</span><span>Avisos</span></div>
+        <span class="ir">Abrir sistema<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card" href="/Ap5suprimentos/">
+        <div class="topo">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+          <span class="num mono">03</span>
+        </div>
+        <h3>AP5 Suprimentos</h3>
+        <p>Pedidos de suprimentos: solicitação, entrega e comprovantes num só lugar.</p>
+        <div class="tags"><span>Pedidos</span><span>Entregas</span><span>Comprovantes</span></div>
+        <span class="ir">Abrir sistema<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap"><span>© 2026 Leonardo Lima</span><span class="mono">leolima.dev.br</span></div></footer>
+
+<script>
+// Céu estrelado: estrelas com brilho suave e, de vez em quando, uma estrela cadente.
+(()=>{
+  const c=document.getElementById('ceu'),x=c.getContext('2d');
+  const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,dpr,est=[],cad=null,raf;
+  const cores=['#ffffff','#dcd3ff','#c6d4ff','#f1e3ff'];
+  function monta(){
+    dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(W*H/2600);est=[];
+    for(let i=0;i<n;i++){const z=Math.random();est.push({x:Math.random()*W,y:Math.random()*H,r:z<.92?Math.random()*.9+.25:Math.random()*1.3+1,
+      a:Math.random()*.6+.25,f:Math.random()*2+.5,p:Math.random()*6.3,cor:cores[(Math.random()*cores.length)|0]});}
+  }
+  function desenha(t){
+    x.clearRect(0,0,W,H);
+    for(const s of est){const a=calma?s.a:s.a*(.65+.35*Math.sin(t/1000*s.f+s.p));
+      x.globalAlpha=a;x.fillStyle=s.cor;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();
+      if(s.r>1.2){x.globalAlpha=a*.25;x.beginPath();x.arc(s.x,s.y,s.r*3,0,6.283);x.fill();}}
+    if(!calma){
+      if(!cad&&Math.random()<.0025)cad={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,v:7+Math.random()*5,l:0};
+      if(cad){cad.l+=1;const dx=-cad.v*cad.l,dy=cad.v*.45*cad.l,g=x.createLinearGradient(cad.x+dx,cad.y+dy,cad.x+dx+90,cad.y+dy-40);
+        g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(183,148,255,0)');
+        x.globalAlpha=Math.max(0,1-cad.l/60);x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(cad.x+dx,cad.y+dy);x.lineTo(cad.x+dx+90,cad.y+dy-40);x.stroke();
+        if(cad.l>60)cad=null;}
+      raf=requestAnimationFrame(desenha);
+    }
+    x.globalAlpha=1;
+  }
+  monta();desenha(0);
+  addEventListener('resize',()=>{monta();if(calma)desenha(0);});
+  document.addEventListener('visibilitychange',()=>{if(calma)return;if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(desenha);});
+})();
+</script>
 </body>
 </html>
