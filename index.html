@@ -61,15 +61,16 @@ a{color:inherit;text-decoration:none}
 
 .bn{position:relative;width:min(100%,520px);aspect-ratio:1;justify-self:center}
 .bn>*{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%}
-.bn .brilho{width:100%;height:100%;background:radial-gradient(circle,rgba(139,92,246,.42) 0%,rgba(79,124,255,.16) 36%,transparent 66%);filter:blur(10px)}
+.bn .brilho{width:100%;height:100%;background:radial-gradient(circle,rgba(139,92,246,.42) 0%,rgba(79,124,255,.16) 36%,transparent 66%);filter:blur(10px);animation:pulsa 6s ease-in-out infinite}
+@keyframes pulsa{50%{scale:1.08;opacity:.75}}
 .bn .disco,.bn .frente .disco{width:118%;height:118%;
-  background:conic-gradient(from 0deg,#f6e2ff,#b794ff 8%,#5b3bd6 18%,#2a1d80 26%,#7c4dff 36%,#f3d8ff 44%,#9f7aff 52%,#3b2ca8 62%,#4f7cff 72%,#c7a8ff 82%,#6b46e8 90%,#f6e2ff);
+  background:conic-gradient(from 0deg,#fff 0deg,#c9a8ff 6deg,#3a2499 20deg,#140e4a 34deg,#8b5cf6 48deg,#f3d8ff 56deg,#6d48e6 66deg,#1c135c 84deg,#4f7cff 100deg,#eadcff 110deg,#7c4dff 122deg,#160f50 140deg,#9f7aff 160deg,#fff 172deg,#5b3bd6 186deg,#1a1262 206deg,#6b8cff 226deg,#efe4ff 236deg,#7c4dff 250deg,#150e4c 272deg,#b794ff 292deg,#fff 302deg,#5a3ad4 318deg,#1e1566 336deg,#fff 360deg);
   -webkit-mask:radial-gradient(circle,transparent 33%,#000 36%,#000 50%,transparent 64%);mask:radial-gradient(circle,transparent 21.5%,#000 23.5%,rgba(0,0,0,.75) 38%,transparent 58%);
-  transform:scaleY(.17) rotate(0deg);animation:gira 26s linear infinite;filter:blur(1.4px) saturate(1.25);opacity:.95}
+  transform:scaleY(.17) rotate(0deg);animation:gira 9s linear infinite;filter:blur(.7px) saturate(1.3);opacity:.97}
 @keyframes gira{to{transform:scaleY(.17) rotate(360deg)}}
 .bn .anel{width:39%;height:39%;box-shadow:0 0 0 2px rgba(250,230,255,.95),0 0 22px 6px rgba(183,148,255,.85),0 0 70px 18px rgba(139,92,246,.45),inset 0 0 26px 6px rgba(183,148,255,.55)}
-.bn .anel2{width:58%;height:58%;background:conic-gradient(from 200deg,#f6e2ff,#9f7aff 20%,#3b2ca8 45%,#6b46e8 60%,#c7a8ff 80%,#f6e2ff);
-  -webkit-mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);filter:blur(2px);opacity:1;animation:gira2 40s linear infinite reverse}
+.bn .anel2{width:58%;height:58%;background:conic-gradient(from 0deg,#fff,#b794ff 10%,#3b2ca8 26%,#1a1262 40%,#6b46e8 52%,#e4d4ff 62%,#7c4dff 72%,#22186b 86%,#fff);
+  -webkit-mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);mask:radial-gradient(circle,transparent 44%,#000 48%,rgba(0,0,0,.35) 58%,transparent 68%);filter:blur(2px);opacity:1;animation:gira2 14s linear infinite}
 @keyframes gira2{to{rotate:360deg}}
 .bn .buraco{width:37%;height:37%;background:radial-gradient(circle,#000 62%,#05040B 100%);box-shadow:0 0 30px 12px #000}
 .bn .frente{width:100%;height:100%;border-radius:0;clip-path:inset(50% 0 0 0)}
