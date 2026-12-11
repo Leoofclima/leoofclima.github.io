@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonardo Lima — Sistemas</title>
+<meta name="description" content="Sistemas de Leonardo Lima: Coletas no porto, Sentinela do Porto e AP5 Suprimentos.">
+<meta name="theme-color" content="#0B3B20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B20'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ELL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hub pessoal: mesma família visual do app de coletas — verde-escuro, verde #01700A, âmbar só na ação */
+:root{color-scheme:light dark;--bg:light-dark(#F4F7F4,#0a120d);--card:light-dark(#fff,#121d16);--ink:light-dark(#0B3B20,#e4efe7);--mut:light-dark(#5A6B60,#9db1a4);--line:light-dark(#DFE8E1,#24372b);--g:light-dark(#01700A,#4cc35a);--gl:light-dark(#E3F1E4,#163a20);--cta:#D97706}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.02;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:#0B3B20;color:#fff;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.top .in{max-width:1080px;margin:0 auto;padding:clamp(36px,7vw,72px) max(5vw,20px) clamp(84px,12vw,120px);position:relative;z-index:1}
+.av{width:64px;height:64px;border-radius:20px;background:#01700A;display:grid;place-items:center;font:700 26px "Barlow Condensed",sans-serif;margin-bottom:20px;border:2px solid rgba(255,255,255,.18)}
+.top h1{font-size:clamp(44px,9vw,76px);font-weight:700}
+.top p{margin:12px 0 0;max-width:34em;color:#C3DACB;font-size:clamp(16px,2.2vw,19px)}
+.top svg{position:absolute;right:-40px;bottom:-10px;width:min(560px,80vw);height:auto;opacity:.95;pointer-events:none}
+@media(max-width:640px){.top svg{opacity:.35}}
+
+main{max-width:1080px;margin:-56px auto 0;padding:0 max(5vw,20px) 64px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;text-decoration:none;box-shadow:0 1px 2px rgb(11 59 32/.08),0 12px 32px rgb(11 59 32/.08);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgb(11 59 32/.1),0 18px 40px rgb(11 59 32/.14)}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--gl);color:var(--g);display:grid;place-items:center}
+.card h2{font-size:30px;font-weight:700}
+.card p{margin:0;color:var(--mut);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;background:var(--bg);border-radius:8px;padding:4px 10px}
+.abrir{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;border-radius:14px;background:var(--cta);color:#fff;font-weight:700}
+.abrir svg{transition:transform .15s}.card:hover .abrir svg{transform:translateX(3px)}
+footer{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px) 40px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <div class="av" aria-hidden="true">LL</div>
+    <h1>Leonardo Lima</h1>
+    <p>Sistemas que desenvolvi para o dia a dia no porto. Escolha abaixo o que você quer abrir.</p>
+  </div>
+  <svg viewBox="0 0 560 260" aria-hidden="true">
+    <circle cx="440" cy="128" r="124" fill="#124A2A"/>
+    <g transform="translate(150 96)">
+      <rect x="196" y="0" width="58" height="44" rx="5" fill="#fff"/>
+      <rect x="206" y="11" width="11" height="10" fill="#0B3B20"/><rect x="226" y="11" width="11" height="10" fill="#0B3B20"/>
+      <rect x="219" y="-26" width="14" height="26" fill="#D97706"/>
+      <rect x="40" y="22" width="44" height="24" fill="#D97706"/><rect x="88" y="22" width="44" height="24" fill="#fff" opacity=".85"/><rect x="136" y="22" width="44" height="24" fill="#4FA35A"/>
+      <path d="M0 48h320l-34 44H34z" fill="#fff"/><path d="M18 70h284l-6 8H24z" fill="#E63946"/>
+    </g>
+    <path d="M0 214q35-16 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0v60H0z" fill="#124A2A"/>
+  </svg>
+</header>
+
+<main>
+  <div class="grid">
+    <a class="card" href="/coletas-porto/">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c3.3 4 6 7.2 6 10.8a6 6 0 0 1-12 0c0-3.6 2.7-6.8 6-10.8z"/></svg></span>
+      <h2>Coletas no porto</h2>
+      <p>Registro das coletas de resíduos dos navios, do início no cais até o faturamento e o pagamento.</p>
+      <div class="tags"><span>Sludge</span><span>Garbage</span><span>Slop</span></div>
+      <span class="abrir">Abrir<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="card" href="/Monitor-Apem/">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
+      <h2>Sentinela do Porto</h2>
+      <p>Acompanha a rota de fundeio e avisa quais navios estão para atracar.</p>
+      <div class="tags"><span>Navios</span><span>Atracações</span><span>Avisos</span></div>
+      <span class="abrir">Abrir<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="card" href="/Ap5suprimentos/">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+      <h2>AP5 Suprimentos</h2>
+      <p>Pedidos de suprimentos: solicitação, entrega e comprovantes num só lugar.</p>
+      <div class="tags"><span>Pedidos</span><span>Entregas</span><span>Comprovantes</span></div>
+      <span class="abrir">Abrir<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</main>
+
+<footer><span>© 2026 Leonardo Lima</span><span>leolima.dev.br</span></footer>
+</body>
+</html>
